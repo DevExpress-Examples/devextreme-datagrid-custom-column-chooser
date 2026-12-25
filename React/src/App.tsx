@@ -1,4 +1,4 @@
-import 'devextreme/dist/css/dx.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 
 import React, { useCallback, useState, useReducer } from 'react';
 
