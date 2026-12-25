@@ -45,6 +45,9 @@ function createColumnChooser(grid) {
     title: 'Column Chooser',
     container: grid.element(),
     contentTemplate() { return list.element(); },
+    onShowing() {
+      list.option('selectedItems', columns.filter((column) => grid.columnOption(column.dataField, 'visible')));
+    },
     width: 250,
     height: 350,
     hideOnOutsideClick: true,
