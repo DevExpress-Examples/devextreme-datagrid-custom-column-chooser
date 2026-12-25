@@ -50,7 +50,11 @@ export class ColumnChooserComponent implements OnInit {
     this.listDataSource.forEach((column) => {
       column.caption = captionize(column.dataField);
     });
-    this.selectedItems.set(this.listDataSource
+    this.resetSelection();
+  }
+
+  resetSelection(): void {
+    this.selectedItems.set(this.columns()
       .filter((column) => column.visible)
       .map((column) => column.dataField));
   }
