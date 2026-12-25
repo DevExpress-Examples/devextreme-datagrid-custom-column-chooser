@@ -4,19 +4,20 @@
   [showBorders]="true"
   (onToolbarPreparing)="onToolbarPreparing($event)"
 >
-  <dxi-data-grid-column
-    *ngFor="let col of columns"
-    [visibleIndex]="col.index"
-    [dataField]="col.dataField"
-    [(visible)]="col.visible"
-  >
-  </dxi-data-grid-column>
+  @for (col of columns(); track col.dataField) {
+    <dxi-data-grid-column
+      [visibleIndex]="col.index"
+      [dataField]="col.dataField"
+      [(visible)]="col.visible"
+    >
+    </dxi-data-grid-column>
+  }
 </dx-data-grid>
 
 <app-column-chooser
   [(visible)]="isColumnChooserVisible"
   [container]="'#gridContainer'"
   [button]="'#myColumnChooser'"
-  [columns]="columns"
+  [(columns)]="columns"
 >
 </app-column-chooser>

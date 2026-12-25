@@ -1,23 +1,17 @@
 import { TestBed } from '@angular/core/testing';
-import { DxPopupModule } from 'devextreme-angular/ui/popup';
-import { DxListModule } from 'devextreme-angular/ui/list';
 import { ColumnChooserComponent } from './column.chooser.component';
 
 describe('Column.ChooserComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        DxPopupModule,
-        DxListModule,
-      ],
-      declarations: [ColumnChooserComponent],
+      imports: [ColumnChooserComponent],
     })
       .compileComponents();
   });
 
-  it('should create', () => {
+  it('should render the DevExtreme widget', () => {
     const fixture = TestBed.createComponent(ColumnChooserComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.dx-widget')).toBeTruthy();
   });
 });

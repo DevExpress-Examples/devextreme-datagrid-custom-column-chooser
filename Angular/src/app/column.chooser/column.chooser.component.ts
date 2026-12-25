@@ -1,61 +1,57 @@
 import {
-  Component, EventEmitter, Input, OnInit, Output,
-  ChangeDetectionStrategy
+  Component, Input, OnInit, model, signal
 } from '@angular/core';
-import { Column } from '../app.service';
+import { DxListModule, DxPopupModule } from 'devextreme-angular';
+import type { Column } from '../app.service';
 import { captionize } from '../utils';
 
 @Component({
   selector: 'app-column-chooser',
   templateUrl: './column.chooser.component.html',
   styleUrls: ['./column.chooser.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+  imports: [DxPopupModule, DxListModule],
 })
 export class ColumnChooserComponent implements OnInit {
-  @Input() visible = false;
+  readonly visible = model(false);
 
-  @Input() columns: Column[] = [];
+  readonly columns = model<Column[]>([]);
 
   @Input() container = '';
 
   @Input() button = '';
 
-  @Output() visibleChange = new EventEmitter();
-
   listDataSource: Column[] = [];
 
   positionOf = '';
 
-  public selectedItems: string[] = [];
+  readonly selectedItems = signal<string[]>([]);
 
   cancelOptions = {
     text: 'Cancel',
     onClick: (): void => {
-      this.visible = false;
-      this.visibleChange.emit(this.visible);
+      this.visible.set(false);
     },
   };
 
   applyOptions = {
     text: 'Apply',
     onClick: (): void => {
-      this.listDataSource.forEach((item) => {
-        this.columns[item.index].visible = this.selectedItems.includes(
-          item.dataField,
-        );
-      });
-      this.visible = false;
-      this.visibleChange.emit(this.visible);
+      this.columns.update((columns) => columns.map((column) => ({
+        ...column,
+        visible: this.selectedItems().includes(column.dataField),
+      })));
+      this.visible.set(false);
     },
   };
 
   ngOnInit(): void {
-    this.listDataSource = JSON.parse(JSON.stringify(this.columns));
+    this.listDataSource = JSON.parse(JSON.stringify(this.columns()));
     this.positionOf = `${this.container} ${this.button}`;
     this.listDataSource.forEach((column) => {
       column.caption = captionize(column.dataField);
-      if (column.visible) this.selectedItems.push(column.dataField);
     });
+    this.selectedItems.set(this.listDataSource
+      .filter((column) => column.visible)
+      .map((column) => column.dataField));
   }
 }

@@ -16,7 +16,7 @@ Run `npm run build` or `ng build` to build the project. The build artifacts will
 
 ## Running unit tests
 
-Run `npm test` or `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `npm test` or `ng test` to execute the unit tests via [Vitest](https://vitest.dev).
 
 ## Linting
 

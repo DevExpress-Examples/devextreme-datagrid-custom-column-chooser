@@ -1,6 +1,7 @@
-import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
-import { Customer, Column, Service } from './app.service';
+import { Component, inject, signal } from '@angular/core';
+import { DxDataGridModule } from 'devextreme-angular';
+import type { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
+import { type Customer, Service } from './app.service';
 import { ColumnChooserComponent } from './column.chooser/column.chooser.component';
 
 @Component({
@@ -8,22 +9,16 @@ import { ColumnChooserComponent } from './column.chooser/column.chooser.componen
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   providers: [Service],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+  imports: [DxDataGridModule, ColumnChooserComponent],
 })
 export class AppComponent {
-  @ViewChild(ColumnChooserComponent, { static: false }) columnChooser!: ColumnChooserComponent;
+  private readonly service = inject(Service);
 
-  customers: Customer[];
+  customers: Customer[] = this.service.getCustomers();
 
-  columns: Column[];
+  readonly columns = signal(this.service.getColumns());
 
-  isColumnChooserVisible = false;
-
-  constructor(service: Service) {
-    this.customers = service.getCustomers();
-    this.columns = service.getColumns();
-  }
+  readonly isColumnChooserVisible = signal(false);
 
   onToolbarPreparing(e: DxDataGridTypes.ToolbarPreparingEvent): void {
     e.toolbarOptions?.items?.push({
@@ -34,7 +29,7 @@ export class AppComponent {
         },
         icon: 'columnchooser',
         onClick: (): void => {
-          this.isColumnChooserVisible = true;
+          this.isColumnChooserVisible.set(true);
         },
       },
       location: 'after',
